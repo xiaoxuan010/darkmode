@@ -371,6 +371,10 @@
             return util.getValue('exclude_list').includes(location.host);
         },
 
+        isPlainPage() {
+            return document.contentType == "text/plain";
+        },
+
         isFullScreen() {
             return document.fullscreenElement;
         },
@@ -405,7 +409,7 @@
             this.initValue();
             this.setThemeColor();
             this.registerMenuCommand();
-            if (this.isInExcludeList()) return;
+            if (this.isPlainPage() || this.isInExcludeList()) return;
             this.addListener();
             this.firstEnableDarkMode();
         }
